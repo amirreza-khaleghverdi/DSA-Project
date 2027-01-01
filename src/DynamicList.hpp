@@ -28,6 +28,8 @@ public:
     //   template <typename Pred> bool removeFirstIf(Pred pred);
     // Removal must keep head_, tail_ and size_ correct.
 
+    
+    template <typename Pred> bool removeFirstIf(Pred pred);
 private:
     Item* head_ = nullptr;
     Item* tail_ = nullptr;
@@ -37,34 +39,88 @@ private:
 template <typename T>
 DynamicList<T>::~DynamicList() {
     // TODO
+    Item* tempo = head_;
+    while(tempo!=NULL){
+        Item* temp = tempo;
+        tempo =  tempo->next;
+        delete temp;
+    }
+    head_ = NULL;
+    tail_ = NULL;
+    size_ = 0;
 }
 
 template <typename T>
-void DynamicList<T>::pushBack(const T& /*value*/) {
+void DynamicList<T>::pushBack(const T& value) {
     // TODO
+    Item* temp = new Item;
+    temp->value = value;
+    temp->next = NULL;
+    if(head_==NULL){
+        head_ = temp;
+        tail_ = temp;
+    }
+    else{
+        tail_->next = temp;
+        tail_ = temp;
+    }
+    size_++;
 }
 
 template <typename T>
 int DynamicList<T>::size() const {
     // TODO
-    return 0;
+    return size_;
 }
 
 template <typename T>
 bool DynamicList<T>::isEmpty() const {
     // TODO
-    return true;
+    if(size_==0){
+        return true;
+    }
+    return false;
 }
 
 template <typename T>
 typename DynamicList<T>::Item* DynamicList<T>::head() const {
     // TODO
-    return nullptr;
+    return head_;
 }
 
 template <typename T>
 void DynamicList<T>::clear() {
     // TODO
+}
+
+template <typename T>
+template <typename Pred>
+bool DynamicList<T>::removeFirstIf(Pred pred){
+    Item* tempo = head_;
+    Item* before = NULL;
+    while (tempo != NULL) {
+        if (pred(tempo->value)){
+            if(before==NULL){
+                head_ = tempo->next;
+            }
+            else{
+                before->next = tempo->next;
+            }
+            if(tempo==tail_) {
+                tail_ = before;
+            }
+            delete tempo;
+            size_--;
+            if (size_==0){
+                head_ = NULL;
+                tail_ = NULL;
+            }
+            return true;
+        }
+        before = tempo;
+        tempo = tempo->next;
+    }
+    return false;
 }
 
 #endif
