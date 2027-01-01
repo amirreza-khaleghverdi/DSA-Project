@@ -40,13 +40,13 @@ template <typename T>
 DynamicList<T>::~DynamicList() {
     // TODO
     Item* tempo = head_;
-    while(tempo!=NULL){
+    while(tempo!=nullptr){
         Item* temp = tempo;
         tempo =  tempo->next;
         delete temp;
     }
-    head_ = NULL;
-    tail_ = NULL;
+    head_ = nullptr;
+    tail_ = nullptr;
     size_ = 0;
 }
 
@@ -55,8 +55,8 @@ void DynamicList<T>::pushBack(const T& value) {
     // TODO
     Item* temp = new Item;
     temp->value = value;
-    temp->next = NULL;
-    if(head_==NULL){
+    temp->next = nullptr;
+    if(head_==nullptr){
         head_ = temp;
         tail_ = temp;
     }
@@ -97,10 +97,10 @@ template <typename T>
 template <typename Pred>
 bool DynamicList<T>::removeFirstIf(Pred pred){
     Item* tempo = head_;
-    Item* before = NULL;
-    while (tempo != NULL) {
+    Item* before = nullptr;
+    while (tempo != nullptr) {
         if (pred(tempo->value)){
-            if(before==NULL){
+            if(before==nullptr){
                 head_ = tempo->next;
             }
             else{
@@ -112,8 +112,8 @@ bool DynamicList<T>::removeFirstIf(Pred pred){
             delete tempo;
             size_--;
             if (size_==0){
-                head_ = NULL;
-                tail_ = NULL;
+                head_ = nullptr;
+                tail_ = nullptr;
             }
             return true;
         }
