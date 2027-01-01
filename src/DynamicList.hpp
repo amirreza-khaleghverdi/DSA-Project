@@ -39,15 +39,7 @@ private:
 template <typename T>
 DynamicList<T>::~DynamicList() {
     // TODO
-    Item* tempo = head_;
-    while(tempo!=nullptr){
-        Item* temp = tempo;
-        tempo =  tempo->next;
-        delete temp;
-    }
-    head_ = nullptr;
-    tail_ = nullptr;
-    size_ = 0;
+    clear();
 }
 
 template <typename T>
@@ -91,6 +83,15 @@ typename DynamicList<T>::Item* DynamicList<T>::head() const {
 template <typename T>
 void DynamicList<T>::clear() {
     // TODO
+    Item* tempo = head_;
+    while(tempo!=nullptr){
+        Item* temp = tempo;
+        tempo =  tempo->next;
+        delete temp;
+    }
+    head_ = nullptr;
+    tail_ = nullptr;
+    size_ = 0;
 }
 
 template <typename T>
