@@ -18,6 +18,7 @@ public:
 
 private:
     int hash(int number) const;
+    Node* hash_table[1000];
 
     // TODO: storage and collision handling.
     // Raw arrays are allowed here; STL containers are not.
